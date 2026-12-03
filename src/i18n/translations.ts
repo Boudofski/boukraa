@@ -38,7 +38,15 @@ export const translations = {
         cta: 'BIENTÔT DISPONIBLE',
       },
       pricing:
-        'Chaque programme est personnalisé. Le prix dépend du type de programme, de sa durée et du niveau d’accompagnement. Envoyez votre demande pour recevoir l’option et le tarif adaptés.',
+        'Tarifs mensuels calculés sur la base de 4,33 semaines/mois (arrondis aux 10 DH). Chaque programme est individualisé selon vos objectifs et votre niveau.',
+      pricingTable: {
+        freqHeader: 'Par sem.',
+        sessionHeader: 'Séance',
+        monthHeader: 'Mois',
+        perWeekSuffix: '/ sem',
+        fromLabel: 'Dès',
+        perSessionShort: '/ séance',
+      },
     },
     howItWorks: {
       title: 'COMMENT ÇA MARCHE',
@@ -127,7 +135,15 @@ export const translations = {
         cta: 'COMING SOON',
       },
       pricing:
-        'Every program is personalized. The price depends on the type of program, its duration, and the level of coaching support. Submit your request to receive the appropriate option and pricing.',
+        'Monthly rates are calculated using 4.33 weeks/month (rounded to the nearest 10 DH). Every program is individualized around your goals and level.',
+      pricingTable: {
+        freqHeader: 'Per wk.',
+        sessionHeader: 'Session',
+        monthHeader: 'Month',
+        perWeekSuffix: '/ wk',
+        fromLabel: 'From',
+        perSessionShort: '/ session',
+      },
     },
     howItWorks: {
       title: 'HOW IT WORKS',
@@ -216,7 +232,15 @@ export const translations = {
         cta: 'قريباً',
       },
       pricing:
-        'كل برنامج مخصص. يعتمد السعر على نوع البرنامج ومدته ومستوى المتابعة. أرسل طلبك لتحصل على الخيار والسعر المناسبين.',
+        'الأسعار الشهرية محسوبة على أساس 4.33 أسابيع في الشهر (مقرّبة لأقرب 10 دراهم). كل برنامج مصمم بشكل فردي وفقاً لأهدافك ومستواك.',
+      pricingTable: {
+        freqHeader: 'أسبوعياً',
+        sessionHeader: 'الحصة',
+        monthHeader: 'الشهر',
+        perWeekSuffix: '/ أسبوع',
+        fromLabel: 'ابتداءً من',
+        perSessionShort: '/ حصة',
+      },
     },
     howItWorks: {
       title: 'كيف يعمل',

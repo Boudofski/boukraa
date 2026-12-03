@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ServiceId } from '../types';
+import { servicePricing, formatPrice } from '../data/pricingData';
 import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -10,7 +11,7 @@ interface HeroSectionProps {
 const HERO_IMG = '/assets/boukraa-hero-portrait.jpg';
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectService }) => {
-  const { t, isRtl } = useLanguage();
+  const { locale, t, isRtl } = useLanguage();
 
   const services: Array<{
     num: string;
@@ -78,6 +79,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectService }) => 
           {services.map(({ num, serviceId, key }) => {
             const s = t.services[key];
             const isComingSoon = !serviceId;
+            const tiers = serviceId ? servicePricing[serviceId] : undefined;
 
             return (
               <button
@@ -85,7 +87,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectService }) => 
                 type="button"
                 onClick={serviceId ? () => onSelectService(serviceId) : undefined}
                 aria-disabled={isComingSoon || undefined}
-                className={`group text-start bg-white rounded-2xl p-6 border border-brand-border shadow-card transition-all duration-300 flex flex-col ${
+                className={`group text-start bg-white rounded-2xl p-5 sm:p-6 lg:p-5 border border-brand-border shadow-card transition-all duration-300 flex flex-col ${
                   isComingSoon
                     ? 'cursor-default'
                     : 'hover:shadow-card-hover hover:-translate-y-0.5'
@@ -97,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectService }) => 
                       {num}
                     </span>
                     {'badge' in s && s.badge && (
-                      <span className="px-2 py-0.5 rounded-full bg-brand-bg border border-brand-border text-[9.5px] font-bold tracking-[0.14em] text-brand-gray uppercase">
+                      <span className="px-2 py-0.5 rounded-full bg-brand-bg border border-brand-border text-[9px] font-bold tracking-[0.08em] text-brand-gray uppercase whitespace-nowrap">
                         {s.badge}
                       </span>
                     )}
@@ -121,14 +123,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectService }) => 
                   {s.desc}
                 </p>
 
+                {tiers && (
+                  <div className="mt-4 w-full rounded-xl bg-brand-bg/80 border border-brand-border/80 px-3 py-2.5">
+                    <div className="grid grid-cols-[auto_1fr_1fr] items-center gap-2 pb-1.5 mb-1.5 border-b border-brand-border/80 text-[9.5px] font-bold uppercase tracking-wider text-brand-gray">
+                      <span>{t.services.pricingTable.freqHeader}</span>
+                      <span className="text-end">{t.services.pricingTable.sessionHeader}</span>
+                      <span className="text-end">{t.services.pricingTable.monthHeader}</span>
+                    </div>
+                    <div className="space-y-1.5">
+                      {tiers.map((tier) => (
+                        <div
+                          key={tier.sessionsPerWeek}
+                          className="grid grid-cols-[auto_1fr_1fr] items-center gap-2 text-[11.5px] tabular-nums"
+                        >
+                          <span className="inline-flex items-center justify-center min-w-[24px] h-5 px-1.5 rounded-md bg-white border border-brand-border text-[11px] font-extrabold text-brand-navy">
+                            {tier.sessionsPerWeek}
+                          </span>
+                          <span className="text-end font-semibold text-brand-navy whitespace-nowrap">
+                            {formatPrice(tier.perSessionDh, locale)}
+                          </span>
+                          <span className="text-end font-extrabold text-brand-red whitespace-nowrap">
+                            {formatPrice(tier.monthlyDh, locale)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {'disclaimer' in s && s.disclaimer && (
-                  <p className="mt-3 pt-3 border-t border-brand-border/70 text-[11.5px] text-brand-gray/90 italic leading-snug">
+                  <p className="mt-3 pt-2.5 border-t border-brand-border/70 text-[11px] text-brand-gray/90 italic leading-snug">
                     {s.disclaimer}
                   </p>
                 )}
 
                 <span
-                  className={`mt-5 w-full py-3 text-[11px] font-bold tracking-[0.18em] uppercase rounded-xl transition-colors duration-200 text-center ${
+                  className={`mt-4 w-full py-3 px-2 text-[11px] lg:text-[10px] xl:text-[11px] font-bold tracking-[0.15em] lg:tracking-[0.09em] xl:tracking-[0.15em] uppercase rounded-xl transition-colors duration-200 text-center whitespace-nowrap ${
                     isComingSoon
                       ? 'bg-brand-bg text-brand-gray border border-brand-border'
                       : 'bg-brand-navy group-hover:bg-brand-red text-white'

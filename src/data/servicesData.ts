@@ -1,4 +1,5 @@
-import { ServiceDefinition, Question, QuestionOption } from '../types';
+import { ServiceDefinition, ServiceId, Question, QuestionOption } from '../types';
+import { formatPrice, getTierForService } from './pricingData';
 
 /* ---------------------------------------------------------------
  * Questionnaires — follow the BOUKRAA project brief (sections 11–13).
@@ -138,26 +139,46 @@ const programDuration: Question = {
   options: durationOptions,
 };
 
-const frequencyOptions: QuestionOption[] = ['1', '2', '3', '4', '5', '6+'].map((n) => ({
-  value: n,
-  label: {
-    fr: n === '1' ? '1 séance par semaine' : `${n} séances par semaine`,
-    ar: n === '1' ? 'حصة واحدة أسبوعياً' : n === '2' ? 'حصتان أسبوعياً' : `${n} حصص أسبوعياً`,
-    en: n === '1' ? '1 session per week' : `${n} sessions per week`,
-  },
-}));
+const makeFrequencyOptions = (serviceId: ServiceId): QuestionOption[] =>
+  ['1', '2', '3', '4'].map((n) => {
+    const tier = getTierForService(serviceId, Number(n));
+    return {
+      value: n,
+      label: {
+        fr: n === '1' ? '1 séance par semaine' : `${n} séances par semaine`,
+        ar: n === '1' ? 'حصة واحدة أسبوعياً' : n === '2' ? 'حصتان أسبوعياً' : `${n} حصص أسبوعياً`,
+        en: n === '1' ? '1 session per week' : `${n} sessions per week`,
+      },
+      description: tier
+        ? {
+            fr: `${formatPrice(tier.perSessionDh, 'fr')} / séance · ${formatPrice(tier.monthlyDh, 'fr')} / mois`,
+            ar: `${formatPrice(tier.perSessionDh, 'ar')} / حصة · ${formatPrice(tier.monthlyDh, 'ar')} / شهر`,
+            en: `${formatPrice(tier.perSessionDh, 'en')} / session · ${formatPrice(tier.monthlyDh, 'en')} / month`,
+          }
+        : {
+            fr: 'Tarif sur demande',
+            ar: 'السعر حسب الطلب',
+            en: 'Custom quote on request',
+          },
+    };
+  });
 
-const trainingFrequency: Question = {
+const makeTrainingFrequency = (serviceId: ServiceId): Question => ({
   id: 'trainingFrequency',
   title: {
     fr: 'Fréquence d’entraînement réaliste',
     ar: 'عدد الحصص الواقعي أسبوعياً',
     en: 'Realistic training frequency',
   },
+  subtitle: {
+    fr: 'Maximum 4 séances par semaine.',
+    ar: 'بحد أقصى 4 حصص في الأسبوع.',
+    en: 'Maximum 4 sessions per week.',
+  },
   type: 'radio',
   required: true,
-  options: frequencyOptions,
-};
+  options: makeFrequencyOptions(serviceId),
+});
 
 export const servicesData: ServiceDefinition[] = [
   /* ---------------- 01 — STRENGTH & CONDITIONING ---------------- */
@@ -171,7 +192,7 @@ export const servicesData: ServiceDefinition[] = [
       en: 'Personalized training designed around your goals, level and available training time.',
     },
     ctaText: { fr: 'COMMENCER LE BILAN', ar: 'ابدأ التقييم', en: 'START ASSESSMENT' },
-    questions: [fullName, age, emailQuestion, whatsapp, sport(), mainGoal, trainingLevel, limitations, limitationsExplanation, programDuration, trainingFrequency],
+    questions: [fullName, age, emailQuestion, whatsapp, sport(), mainGoal, trainingLevel, limitations, limitationsExplanation, programDuration, makeTrainingFrequency('strength_conditioning')],
   },
 
   /* ---------------- 02 — RÉATHLÉTISATION ---------------- */
@@ -249,7 +270,7 @@ export const servicesData: ServiceDefinition[] = [
         placeholder: { fr: 'Ex : renforcement, reprise progressive de la course…', ar: 'مثال: تقوية، عودة تدريجية للجري…', en: 'e.g. Strengthening, progressive return to running…' },
       },
       programDuration,
-      trainingFrequency,
+      makeTrainingFrequency('reathletisation'),
       {
         id: 'additionalNotes',
         title: {
@@ -275,6 +296,6 @@ export const servicesData: ServiceDefinition[] = [
       en: 'One-to-one training built around your goals, level and individual needs.',
     },
     ctaText: { fr: 'FAIRE UNE DEMANDE', ar: 'قدّم طلبك', en: 'START A REQUEST' },
-    questions: [fullName, age, emailQuestion, whatsapp, sport(), mainGoal, trainingLevel, limitations, limitationsExplanation, trainingFrequency],
+    questions: [fullName, age, emailQuestion, whatsapp, sport(), mainGoal, trainingLevel, limitations, limitationsExplanation, makeTrainingFrequency('private_coaching')],
   },
 ];

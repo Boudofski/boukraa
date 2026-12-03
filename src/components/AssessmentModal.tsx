@@ -256,7 +256,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/40 backdrop-blur-sm flex flex-col sm:items-center sm:justify-center sm:p-4">
       
       {/* Container */}
-      <div className="relative w-full sm:max-w-xl bg-white min-h-screen sm:min-h-0 sm:max-h-[90vh] sm:rounded-2xl border-0 sm:border sm:border-brand-border shadow-modal flex flex-col justify-between overflow-hidden">
+      <div className="relative w-full sm:max-w-xl bg-white min-h-[100dvh] sm:min-h-0 sm:max-h-[90vh] sm:rounded-2xl border-0 sm:border sm:border-brand-border shadow-modal flex flex-col justify-between overflow-x-hidden overflow-y-hidden">
         
         {/* Progress Bar */}
         <div className="w-full bg-brand-bg h-1 relative overflow-hidden">
@@ -362,9 +362,13 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                 {activeQuestions.map((q, idx) => {
                   const val = answers[q.id];
                   let displayVal = val;
+                  let displayDesc: string | undefined;
                   if (q.options && val) {
                     const opt = q.options.find((o) => o.value === val);
-                    if (opt) displayVal = opt.label[locale];
+                    if (opt) {
+                      displayVal = opt.label[locale];
+                      displayDesc = opt.description?.[locale];
+                    }
                   }
                   if (val === undefined || val === '') return null;
 
@@ -377,6 +381,11 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                         <div className="text-brand-navy font-bold break-words mt-0.5">
                           {String(displayVal)}
                         </div>
+                        {displayDesc && (
+                          <div className="text-brand-red text-[11px] font-bold mt-0.5 tabular-nums">
+                            {displayDesc}
+                          </div>
+                        )}
                       </div>
                       <button
                         onClick={() => handleEditQuestion(idx)}
@@ -480,7 +489,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                       value={currentAnswer || ''}
                       onChange={(e) => handleAnswerChange(e.target.value)}
                       placeholder={currentQuestion.placeholder?.[locale] || ''}
-                      className="w-full px-4 py-3.5 bg-brand-bg border border-brand-border focus:border-brand-red rounded-xl text-brand-navy text-sm font-semibold placeholder:text-brand-muted focus:outline-none focus:ring-1 focus:ring-brand-red transition-all"
+                      className="w-full px-4 py-3.5 bg-brand-bg border border-brand-border focus:border-brand-red rounded-xl text-brand-navy text-base sm:text-sm font-semibold placeholder:text-brand-muted focus:outline-none focus:ring-1 focus:ring-brand-red transition-all"
                     />
                   )}
 
@@ -491,12 +500,12 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                       value={currentAnswer || ''}
                       onChange={(e) => handleAnswerChange(e.target.value)}
                       placeholder={currentQuestion.placeholder?.[locale] || ''}
-                      className="w-full px-4 py-3.5 bg-brand-bg border border-brand-border focus:border-brand-red rounded-xl text-brand-navy text-sm font-medium placeholder:text-brand-muted focus:outline-none focus:ring-1 focus:ring-brand-red transition-all resize-none"
+                      className="w-full px-4 py-3.5 bg-brand-bg border border-brand-border focus:border-brand-red rounded-xl text-brand-navy text-base sm:text-sm font-medium placeholder:text-brand-muted focus:outline-none focus:ring-1 focus:ring-brand-red transition-all resize-none"
                     />
                   )}
 
                   {currentQuestion?.type === 'radio' && currentQuestion.options && (
-                    <div className="space-y-2.5 max-h-[46vh] overflow-y-auto">
+                    <div className="space-y-2.5 max-h-[50vh] overflow-y-auto">
                       {currentQuestion.options.map((opt) => {
                         const isSelected = currentAnswer === opt.value;
                         return (
@@ -515,15 +524,26 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
                                 }
                               }, 200);
                             }}
-                            className={`w-full flex items-center justify-between p-3.5 rounded-xl border text-left rtl:text-right transition-all duration-150 ${
+                            className={`w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left rtl:text-right transition-all duration-150 ${
                               isSelected
                                 ? 'bg-brand-navy border-brand-navy text-white'
                                 : 'bg-brand-bg border-brand-border text-brand-navy hover:border-brand-navy/30'
                             }`}
                           >
-                            <span className="text-sm font-bold pr-2 rtl:pr-0 rtl:pl-2">
-                              {opt.label[locale]}
-                            </span>
+                            <div className="min-w-0 flex-1">
+                              <span className="block text-sm font-bold">
+                                {opt.label[locale]}
+                              </span>
+                              {opt.description?.[locale] && (
+                                <span
+                                  className={`block text-[11.5px] font-semibold mt-0.5 tabular-nums ${
+                                    isSelected ? 'text-white/80' : 'text-brand-red'
+                                  }`}
+                                >
+                                  {opt.description[locale]}
+                                </span>
+                              )}
+                            </div>
                             <div
                               className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
                                 isSelected
@@ -569,7 +589,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
 
         {/* Bottom Nav */}
         {!submittedData && (
-          <div className="px-5 sm:px-6 py-3.5 bg-white border-t border-brand-border flex items-center justify-between">
+          <div className="px-5 sm:px-6 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] bg-white border-t border-brand-border flex items-center justify-between">
             <button
               onClick={handleBack}
               disabled={currentIndex === 0 && !isReviewStep}

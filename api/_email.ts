@@ -57,13 +57,37 @@ const VALUE_LABELS: Record<string, string> = {
   not_sure: 'Pas certain(e) / Not sure',
 };
 
-function formatValue(key: string, val: any): string {
+const SERVICE_PRICING: Record<string, Record<string, { perSession: number; monthly: number }>> = {
+  strength_conditioning: {
+    '2': { perSession: 100, monthly: 870 },
+    '3': { perSession: 90, monthly: 1170 },
+    '4': { perSession: 80, monthly: 1390 },
+  },
+  reathletisation: {
+    '2': { perSession: 160, monthly: 1390 },
+    '3': { perSession: 145, monthly: 1880 },
+    '4': { perSession: 130, monthly: 2250 },
+  },
+  private_coaching: {
+    '2': { perSession: 320, monthly: 2770 },
+    '3': { perSession: 290, monthly: 3770 },
+    '4': { perSession: 260, monthly: 4500 },
+  },
+};
+
+function formatValue(key: string, val: any, serviceId?: string): string {
   if (val === undefined || val === null || val === '') return '—';
   if (typeof val === 'boolean') return val ? 'Oui / Yes' : 'Non / No';
   const str = String(val);
   if (VALUE_LABELS[str]) return VALUE_LABELS[str];
   if (key === 'programDuration') return `${str} mois / months`;
-  if (key === 'trainingFrequency') return `${str} séance(s) par semaine / sessions per week`;
+  if (key === 'trainingFrequency') {
+    const tier = serviceId ? SERVICE_PRICING[serviceId]?.[str] : undefined;
+    if (tier) {
+      return `${str} séance(s) / semaine (${tier.perSession} DH/séance · ${tier.monthly.toLocaleString('fr-FR')} DH/mois)`;
+    }
+    return `${str} séance(s) par semaine / sessions per week`;
+  }
   return str;
 }
 
@@ -103,7 +127,7 @@ export function buildEmailContent(submission: StoredSubmission): {
     .filter(([key]) => key !== 'fullName' && key !== 'age' && key !== 'email' && key !== 'whatsapp')
     .map(([key, val], idx) => {
       const label = QUESTION_LABELS[key] || key;
-      const formatted = formatValue(key, val);
+      const formatted = formatValue(key, val, submission.service);
       const bg = idx % 2 === 0 ? '#FFFFFF' : '#F9F9F7';
       return `
         <tr style="background-color: ${bg}; border-bottom: 1px solid #E5E5E0;">
@@ -280,7 +304,7 @@ Date : ${submission.createdAt}
 --- RÉPONSES DU QUESTIONNAIRE ---
 ${answerEntries
   .filter(([k]) => k !== 'fullName' && k !== 'age' && k !== 'email' && k !== 'whatsapp')
-  .map(([k, v]) => `• ${QUESTION_LABELS[k] || k} : ${formatValue(k, v)}`)
+  .map(([k, v]) => `• ${QUESTION_LABELS[k] || k} : ${formatValue(k, v, submission.service)}`)
   .join('\n')}
 
 Pour répondre directement à l'athlète, répondez à cet email ou écrivez à : ${clientEmail || rawPhone}
@@ -467,8 +491,8 @@ export function buildAutoReplyContent(submission: StoredSubmission): {
                 Suivez Coach Boukraa sur les réseaux sociaux :
               </div>
               <div style="font-size: 12px;">
-                <a href="https://www.instagram.com/coachboukraa/" target="_blank" style="color: #14283B; font-weight: 700; text-decoration: none; margin: 0 8px;">Instagram</a> ·
-                <a href="https://www.facebook.com/p/Coach-Boukraa-61596358826407/" target="_blank" style="color: #14283B; font-weight: 700; text-decoration: none; margin: 0 8px;">Facebook</a> ·
+                <a href="https://www.instagram.com/coach.boukraa" target="_blank" style="color: #14283B; font-weight: 700; text-decoration: none; margin: 0 8px;">Instagram</a> ·
+                <a href="https://www.facebook.com/mohamedamine.bk0" target="_blank" style="color: #14283B; font-weight: 700; text-decoration: none; margin: 0 8px;">Facebook</a> ·
                 <a href="https://www.tiktok.com/@coach.boukraa" target="_blank" style="color: #14283B; font-weight: 700; text-decoration: none; margin: 0 8px;">TikTok</a>
               </div>
             </td>

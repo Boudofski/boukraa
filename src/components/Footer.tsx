@@ -50,7 +50,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
           {/* Social Links & Email (No public WhatsApp per spec) */}
           <div className="flex items-center gap-3">
             <a
-              href="https://www.instagram.com/coachboukraa/"
+              href="https://www.instagram.com/coach.boukraa"
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 rounded-full border border-brand-border flex items-center justify-center text-brand-gray hover:text-brand-red hover:border-brand-red transition-colors"
@@ -59,7 +59,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAdmin }) => {
               <InstagramIcon className="w-4 h-4" />
             </a>
             <a
-              href="https://www.facebook.com/p/Coach-Boukraa-61596358826407/"
+              href="https://www.facebook.com/mohamedamine.bk0"
               target="_blank"
               rel="noopener noreferrer"
               className="w-9 h-9 rounded-full border border-brand-border flex items-center justify-center text-brand-gray hover:text-brand-red hover:border-brand-red transition-colors"
