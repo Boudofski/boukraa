@@ -57,21 +57,21 @@ const VALUE_LABELS: Record<string, string> = {
   not_sure: 'Pas certain(e) / Not sure',
 };
 
-const SERVICE_PRICING: Record<string, Record<string, { perSession: number; monthly: number }>> = {
+const SERVICE_PRICING: Record<string, Record<string, number>> = {
   strength_conditioning: {
-    '2': { perSession: 100, monthly: 870 },
-    '3': { perSession: 90, monthly: 1170 },
-    '4': { perSession: 80, monthly: 1390 },
+    '2': 870,
+    '3': 1170,
+    '4': 1390,
   },
   reathletisation: {
-    '2': { perSession: 160, monthly: 1390 },
-    '3': { perSession: 145, monthly: 1880 },
-    '4': { perSession: 130, monthly: 2250 },
+    '2': 1390,
+    '3': 1880,
+    '4': 2250,
   },
   private_coaching: {
-    '2': { perSession: 320, monthly: 2770 },
-    '3': { perSession: 290, monthly: 3770 },
-    '4': { perSession: 260, monthly: 4500 },
+    '2': 2770,
+    '3': 3770,
+    '4': 4500,
   },
 };
 
@@ -82,9 +82,9 @@ function formatValue(key: string, val: any, serviceId?: string): string {
   if (VALUE_LABELS[str]) return VALUE_LABELS[str];
   if (key === 'programDuration') return `${str} mois / months`;
   if (key === 'trainingFrequency') {
-    const tier = serviceId ? SERVICE_PRICING[serviceId]?.[str] : undefined;
-    if (tier) {
-      return `${str} séance(s) / semaine (${tier.perSession} DH/séance · ${tier.monthly.toLocaleString('fr-FR')} DH/mois)`;
+    const monthly = serviceId ? SERVICE_PRICING[serviceId]?.[str] : undefined;
+    if (monthly) {
+      return `${str} séance(s) / semaine (${monthly.toLocaleString('fr-FR')} DH / mois)`;
     }
     return `${str} séance(s) par semaine / sessions per week`;
   }

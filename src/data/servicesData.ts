@@ -151,9 +151,9 @@ const makeFrequencyOptions = (serviceId: ServiceId): QuestionOption[] =>
       },
       description: tier
         ? {
-            fr: `${formatPrice(tier.perSessionDh, 'fr')} / séance · ${formatPrice(tier.monthlyDh, 'fr')} / mois`,
-            ar: `${formatPrice(tier.perSessionDh, 'ar')} / حصة · ${formatPrice(tier.monthlyDh, 'ar')} / شهر`,
-            en: `${formatPrice(tier.perSessionDh, 'en')} / session · ${formatPrice(tier.monthlyDh, 'en')} / month`,
+            fr: `${formatPrice(tier.monthlyDh, 'fr')} / mois`,
+            ar: `${formatPrice(tier.monthlyDh, 'ar')} / شهر`,
+            en: `${formatPrice(tier.monthlyDh, 'en')} / month`,
           }
         : {
             fr: 'Tarif sur demande',

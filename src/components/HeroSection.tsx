@@ -1,7 +1,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ServiceId } from '../types';
-import { servicePricing, formatPrice } from '../data/pricingData';
+import { servicePricing, formatPrice, formatSessionsPerWeek } from '../data/pricingData';
 import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -125,24 +125,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectService }) => 
 
                 {tiers && (
                   <div className="mt-4 w-full rounded-xl bg-brand-bg/80 border border-brand-border/80 px-3 py-2.5">
-                    <div className="grid grid-cols-[auto_1fr_1fr] items-center gap-2 pb-1.5 mb-1.5 border-b border-brand-border/80 text-[9.5px] font-bold uppercase tracking-wider text-brand-gray">
+                    <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-brand-border/80 text-[9.5px] font-bold uppercase tracking-wider text-brand-gray">
                       <span>{t.services.pricingTable.freqHeader}</span>
-                      <span className="text-end">{t.services.pricingTable.sessionHeader}</span>
-                      <span className="text-end">{t.services.pricingTable.monthHeader}</span>
+                      <span>{t.services.pricingTable.monthHeader}</span>
                     </div>
                     <div className="space-y-1.5">
                       {tiers.map((tier) => (
                         <div
                           key={tier.sessionsPerWeek}
-                          className="grid grid-cols-[auto_1fr_1fr] items-center gap-2 text-[11.5px] tabular-nums"
+                          className="flex items-center justify-between gap-2 text-[12px] tabular-nums"
                         >
-                          <span className="inline-flex items-center justify-center min-w-[24px] h-5 px-1.5 rounded-md bg-white border border-brand-border text-[11px] font-extrabold text-brand-navy">
-                            {tier.sessionsPerWeek}
+                          <span className="font-semibold text-brand-navy whitespace-nowrap">
+                            {formatSessionsPerWeek(tier.sessionsPerWeek, locale)}
                           </span>
-                          <span className="text-end font-semibold text-brand-navy whitespace-nowrap">
-                            {formatPrice(tier.perSessionDh, locale)}
-                          </span>
-                          <span className="text-end font-extrabold text-brand-red whitespace-nowrap">
+                          <span className="font-extrabold text-brand-red whitespace-nowrap">
                             {formatPrice(tier.monthlyDh, locale)}
                           </span>
                         </div>

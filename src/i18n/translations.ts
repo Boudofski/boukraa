@@ -40,12 +40,8 @@ export const translations = {
       pricing:
         'Tarifs mensuels calculés sur la base de 4,33 semaines/mois (arrondis aux 10 DH). Chaque programme est individualisé selon vos objectifs et votre niveau.',
       pricingTable: {
-        freqHeader: 'Par sem.',
-        sessionHeader: 'Séance',
-        monthHeader: 'Mois',
-        perWeekSuffix: '/ sem',
-        fromLabel: 'Dès',
-        perSessionShort: '/ séance',
+        freqHeader: 'Fréquence',
+        monthHeader: 'Par mois',
       },
     },
     howItWorks: {
@@ -137,12 +133,8 @@ export const translations = {
       pricing:
         'Monthly rates are calculated using 4.33 weeks/month (rounded to the nearest 10 DH). Every program is individualized around your goals and level.',
       pricingTable: {
-        freqHeader: 'Per wk.',
-        sessionHeader: 'Session',
-        monthHeader: 'Month',
-        perWeekSuffix: '/ wk',
-        fromLabel: 'From',
-        perSessionShort: '/ session',
+        freqHeader: 'Frequency',
+        monthHeader: 'Monthly',
       },
     },
     howItWorks: {
@@ -234,12 +226,8 @@ export const translations = {
       pricing:
         'الأسعار الشهرية محسوبة على أساس 4.33 أسابيع في الشهر (مقرّبة لأقرب 10 دراهم). كل برنامج مصمم بشكل فردي وفقاً لأهدافك ومستواك.',
       pricingTable: {
-        freqHeader: 'أسبوعياً',
-        sessionHeader: 'الحصة',
-        monthHeader: 'الشهر',
-        perWeekSuffix: '/ أسبوع',
-        fromLabel: 'ابتداءً من',
-        perSessionShort: '/ حصة',
+        freqHeader: 'الحصص أسبوعياً',
+        monthHeader: 'شهرياً',
       },
     },
     howItWorks: {
